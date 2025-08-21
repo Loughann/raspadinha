@@ -1,0 +1,17 @@
+# Ativar exibição de erros PHP
+php_flag display_errors on
+php_value error_reporting E_ALL
+
+# Diretivas htaccess padrão abaixo
+RewriteEngine On
+
+# Redirecionar URLs sem extensão para .php
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.php -f
+RewriteRule ^([^/]+)/?$ $1.php [L]
+
+# Redirecionar jogo.php para o diretório /jogo/
+RewriteCond %{THE_REQUEST} ^[A-Z]{3,}\s/+jogo\.php\?valor=([0-9]+) [NC]
+RewriteRule ^ jogo/?valor=%1 [R=301,L]
+
+# Adicione outras diretivas específicas do projeto abaixo
